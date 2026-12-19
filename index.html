@@ -141,10 +141,10 @@ h2{font-size:clamp(46px,6.6vw,118px);line-height:.93}
 .cta .spot{position:absolute;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(198,244,50,.22),transparent 60%);transform:translate(-50%,-50%);pointer-events:none;left:50%;top:50%}
 .cta h2{font-size:clamp(64px,10vw,190px);position:relative}
 .cta .btn{margin-top:50px;padding:22px 40px;font-size:17px}
-.word{font-weight:800;font-size:clamp(90px,24vw,440px);letter-spacing:-.07em;line-height:.8;text-align:center;padding:0 2vw;overflow:hidden;color:#141414;-webkit-text-stroke:0}
+.word{font-weight:800;font-size:clamp(90px,24vw,440px);letter-spacing:-.07em;line-height:1;text-align:center;padding:0 2vw .06em;overflow:hidden;color:#141414;-webkit-text-stroke:0}
 .word span{display:inline-block;transform:translateY(100%)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:30px 4vw;color:var(--g);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:900px){.nl{display:none}.nums{grid-template-columns:1fr;align-content:center}.sc{grid-template-columns:1fr;height:auto;min-height:70vh}.cmp,.faq{grid-template-columns:1fr}.proc .hd{width:80vw}.step{width:78vw}section{padding:110px 6vw}.hint{display:none}.proj .win{clip-path:inset(25% 10% 25% 10% round 20px)}}
+@media(max-width:900px){.nl{display:none}.nums{grid-template-columns:1fr;align-content:center}.sc{grid-template-columns:1fr;height:auto;min-height:70vh}.cmp,.faq{grid-template-columns:1fr}.proc .hd{width:80vw}.step{width:78vw}section{padding:110px 6vw}.hint{display:none}.proj .win{clip-path:inset(32% 8% 16% 8% round 20px)}.proj .win:after{background:linear-gradient(0deg,rgba(0,0,0,.92) 10%,rgba(0,0,0,.4) 55%,transparent 80%)}}
 </style></head>
 <body class="loading">
 <div class="grain"></div>
@@ -197,7 +197,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;paddin
 
 <div class="proj" id="projeto"><div class="stk">
  <div class="ttl"><div class="k" style="justify-content:center">Projeto</div><h2 class="serif" id="pt">Sua marca no tamanho <i>que ela merece.</i></h2></div>
- <a href="exemplos/vertice.html" class="win proj-link" id="win" data-cursor="Abrir"><img src="img/vertice_hero.jpg" alt="Site Vértice" id="wimg"></a>
+ <a href="exemplos/vertice.html" class="win proj-link" id="win" data-cursor="Abrir"><picture style="display:contents"><source media="(max-width:700px)" srcset="img/vertice_hero_m.jpg"><img src="img/vertice_hero.jpg" alt="Site Vértice" id="wimg"></picture></a>
  <div class="ov" id="pov"><div><h3>Vértice</h3><p>Seminovos selecionados. Narrativa em capítulos, animação conforme a rolagem, estoque e simulador de financiamento.</p></div><a class="btn mag proj-link" href="exemplos/vertice.html">Abrir o site ao vivo →</a></div>
 </div></div>
 
