@@ -130,6 +130,15 @@ h2{font-size:clamp(46px,6.6vw,118px);line-height:.93}
 .col.a{color:var(--g)}.col.a li:before{content:'✕';color:#ff5b5b}
 .col.b{background:var(--lime);color:#0a0a0a;border-color:var(--lime)}.col.b li{border-color:rgba(0,0,0,.15)}.col.b li:before{content:'✓';font-weight:800}
 /* faq */
+/* valor */
+.val{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:center}
+.val h2{font-size:clamp(52px,6vw,110px);line-height:.95}
+.tag{background:#f1eee8;color:#0a0a0a;border-radius:28px;padding:clamp(28px,3.4vw,52px)}
+.tag .pr{font-family:'Instrument Serif';font-size:clamp(84px,9vw,150px);line-height:.85;letter-spacing:-.03em}
+.tag .pr small{font-size:.36em;vertical-align:.95em;margin-right:.12em;letter-spacing:0}
+.tag .pg{font-size:17px;line-height:1.5;margin:18px 0 26px}.tag .pg span{color:#5d5a54}
+.tag li{list-style:none;padding:13px 0;border-top:1px solid rgba(0,0,0,.14);font-size:17px;line-height:1.35}
+.tag .btn{width:100%;justify-content:center;background:#0a0a0a;color:var(--lime);margin-top:22px}.tag .btn:hover{color:#0a0a0a}.tag .btn:before{background:var(--lime)}
 .faq{display:grid;grid-template-columns:1fr 1.4fr;gap:6vw}
 .q{border-top:1px solid var(--line)}
 .q button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:30px 0;font-family:'Instrument Serif';font-size:clamp(26px,2.4vw,38px)}
@@ -150,7 +159,7 @@ h2{font-size:clamp(46px,6.6vw,118px);line-height:.93}
 .word span{display:inline-block;transform:translateY(100%)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:30px 4vw;color:var(--g);font-size:14px;border-top:1px solid var(--line)}
 footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--wh)}
-@media(max-width:900px){.nl{display:none}.nums{grid-template-columns:1fr;align-content:center}.sc{grid-template-columns:1fr;height:auto;min-height:70vh}.cmp,.faq{grid-template-columns:1fr}.proc .hd{width:80vw}.step{width:78vw}section{padding:110px 6vw}.hint{display:none}.proj .win{clip-path:inset(32% 8% 16% 8% round 20px)}.proj .win:after{background:linear-gradient(0deg,rgba(0,0,0,.92) 10%,rgba(0,0,0,.4) 55%,transparent 80%)}}
+@media(max-width:900px){.nl{display:none}.nums{grid-template-columns:1fr;align-content:center}.sc{grid-template-columns:1fr;height:auto;min-height:70vh}.cmp,.faq,.val{grid-template-columns:1fr}.proc .hd{width:80vw}.step{width:78vw}section{padding:110px 6vw}.hint{display:none}.proj .win{clip-path:inset(32% 8% 16% 8% round 20px)}.proj .win:after{background:linear-gradient(0deg,rgba(0,0,0,.92) 10%,rgba(0,0,0,.4) 55%,transparent 80%)}}
 </style></head>
 <body class="loading">
 <div class="grain"></div>
@@ -162,14 +171,14 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--wh)}
 <canvas id="gl"></canvas>
 
 <nav id="nav"><a class="logo mag" href="#"><svg viewBox="0 0 200 200"><rect x="3" y="3" width="194" height="194" rx="44" fill="#101010" stroke="#c6f432" stroke-width="8"/><rect x="30" y="40" width="140" height="124" rx="16" fill="#c6f432"/><circle cx="46" cy="55" r="5" fill="#101010"/><circle cx="62" cy="55" r="5" fill="#101010"/><circle cx="78" cy="55" r="5" fill="#101010"/><path d="M100 72 L148 100 H52 Z" fill="#101010"/><rect x="60" y="106" width="12" height="40" rx="2" fill="#101010"/><rect x="84" y="106" width="12" height="40" rx="2" fill="#101010"/><rect x="104" y="106" width="12" height="40" rx="2" fill="#101010"/><rect x="128" y="106" width="12" height="40" rx="2" fill="#101010"/><rect x="52" y="148" width="96" height="6" rx="2" fill="#101010"/></svg>agoryo</a>
-<div class="nl"><a href="#numeros">Números</a><a href="#por-que">Por que</a><a href="#projeto">Projeto</a><a href="#processo">Processo</a><a href="#duvidas">Dúvidas</a></div>
-<a class="btn mag" href="#contato">Quero meu site</a></nav>
+<div class="nl"><a href="#numeros">Números</a><a href="#por-que">Por que</a><a href="#projeto">Projeto</a><a href="#processo">Processo</a><a href="#valor">Valor</a><a href="#duvidas">Dúvidas</a></div>
+<a class="btn mag" href="#valor">Quero meu site</a></nav>
 
 <header class="hero"><div class="in">
  <div class="k">Sites profissionais para lojas</div>
  <h1 class="serif"><span class="line"><span>Sites que fazem</span></span><span class="line"><span>sua loja <i>vender mais.</i></span></span></h1>
  <div class="sub"><p class="fx">A Agoryo cria sites para lojas e pequenos negócios: rápidos, bonitos no celular e pensados pra transformar quem visita em cliente no seu WhatsApp.</p>
- <div class="fx" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn mag" href="#contato">Quero meu site →</a><a class="btn o mag" href="#projeto">Ver projeto</a></div></div></div>
+ <div class="fx" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn mag" href="#valor">Quero meu site →</a><a class="btn o mag" href="#projeto">Ver projeto</a></div></div></div>
  <div class="hint">Role pra descobrir</div></header>
 
 <div class="story" id="story"><div class="stk">
@@ -219,13 +228,20 @@ footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--wh)}
 <div class="cmp"><div class="col a"><h3>Só Instagram</h3><ul><li>Aparece pouco quando procuram no Google</li><li>Informação espalhada no feed</li><li>Credibilidade depende do perfil</li><li>Totalmente refém do algoritmo</li></ul></div>
 <div class="col b"><h3>Instagram + site</h3><ul><li>Sua loja aparece na busca</li><li>Endereço, horário e catálogo em um lugar</li><li>Imagem profissional pra quem não te conhece</li><li>Um canal que é seu</li></ul></div></div></section>
 
+<section class="val" id="valor"><div><div class="k">Quanto custa</div><h2 class="serif">O preço está aqui.<br><i>Sem orçamento surpresa.</i></h2></div>
+<div class="tag"><div class="pr"><small>R$</small>697</div>
+<p class="pg">à vista no Pix, no boleto ou no cartão.<br>Ou 12x de R$71,66 no cartão. <span>Total parcelado: R$859,95.</span></p>
+<ul><li>Site feito pra sua loja, pensado pro celular</li><li>Botão de WhatsApp e mapa com o seu endereço</li><li>Publicação no ar</li><li>Domínio próprio com o 1º ano incluso</li><li>7 dias de garantia</li></ul>
+<a class="btn" href="https://ig.me/m/agoryo.site">Quero o meu, falar no direct →</a></div></section>
+
 <section class="faq" id="duvidas"><div><div class="k">Dúvidas</div><h2 class="serif">Perguntas <i>frequentes.</i></h2></div>
 <div>
  <div class="q"><button>Minha loja já tem Instagram. Preciso mesmo de site?<em>+</em></button><div class="a"><p>O Instagram mostra sua loja pra quem já te segue. O site é o que aparece pra quem está procurando no Google e ainda não te conhece. Um complementa o outro.</p></div></div>
  <div class="q"><button>Quanto tempo leva pra ficar pronto?<em>+</em></button><div class="a"><p>Depende do tamanho do projeto. Na conversa inicial a gente te passa o prazo exato.</p></div></div>
+ <div class="q"><button>Tem mensalidade?<em>+</em></button><div class="a"><p>Não. Você paga o site uma vez. O domínio do 1º ano já vem incluso e, a partir do 2º ano, a renovação dele fica por sua conta.</p></div></div>
  <div class="q"><button>Posso pedir alterações?<em>+</em></button><div class="a"><p>Sim. Você aprova cada etapa e o site só vai pro ar quando estiver do seu jeito.</p></div></div>
  <div class="q"><button>Funciona bem no celular?<em>+</em></button><div class="a"><p>Ele é pensado primeiro pro celular, que é onde a maior parte dos seus clientes vai abrir.</p></div></div>
- <div class="q" style="border-bottom:1px solid var(--line)"><button>Como faço pra pedir o meu?<em>+</em></button><div class="a"><p>Chama a Agoryo no direct. A gente entende a sua loja e te manda uma proposta.</p></div></div>
+ <div class="q" style="border-bottom:1px solid var(--line)"><button>Como faço pra pedir o meu?<em>+</em></button><div class="a"><p>Manda SITE no direct do @agoryo.site, com o @ da sua loja. O valor é o mesmo desta página.</p></div></div>
 </div></section>
 
 <section class="cta" id="contato"><div class="spot" id="spot"></div><div class="k" style="position:relative">Próximo passo</div>
