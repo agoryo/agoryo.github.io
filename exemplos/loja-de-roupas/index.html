@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loja de roupas, site de demonstração | Agoryo</title>
+<meta name="description" content="Demonstração da Agoryo: escolha a peça e o tamanho e veja o pedido pronto que a loja recebe no WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf8f3"><link rel="icon" href="../../img/logo.png">
+<style>
+@font-face{font-family:FG;src:url(../../fg.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--fundo:#fbf8f3;--tinta:#2a1a16;--barro:#a8402a;--areia:#efe6da;--cinza:#6f5f58;--fio:rgba(42,26,22,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--tinta);font:17px/1.5 FG,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--barro);outline-offset:3px}
+.demo{background:#0a0a0a;color:#f1eee8;font-size:14px;line-height:1.35;padding:10px 5vw;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.demo a{color:#c6f432;white-space:nowrap;font-weight:600;padding:6px 0}
+header{position:sticky;top:0;z-index:5;background:var(--fundo);border-bottom:1px solid var(--fio);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 5vw}
+.nome{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sac{border:1px solid var(--tinta);background:none;border-radius:4px;padding:10px 16px;font-weight:600;font-size:15px;white-space:nowrap}
+.capa{display:grid;grid-template-columns:1fr 1fr;min-height:min(620px,76vh)}
+.capa div{padding:7vh 5vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.capa img{width:100%;height:100%;max-height:760px;object-fit:cover;object-position:50% 72%}
+h1{font-size:clamp(42px,5.4vw,82px);line-height:1;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+.capa p{margin:20px 0 28px;font-size:19px;max-width:38ch;color:var(--cinza)}
+.bt{display:inline-block;background:var(--barro);color:#fff;border:0;border-radius:4px;padding:15px 24px;font-weight:600;font-size:17px;text-decoration:none}
+main{padding:64px 5vw 80px}
+h2{font-size:clamp(30px,3.4vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:600;margin-bottom:28px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px}
+.p img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--areia)}
+.p .l{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-weight:600;font-size:18px;line-height:1.3}
+.p small{display:block;color:var(--cinza);font-size:15px;margin-top:2px}
+.t{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.t button{min-width:44px;height:44px;padding:0 10px;border:1px solid var(--fio);background:none;border-radius:4px;font-size:16px}
+.t button[aria-pressed=true]{background:var(--tinta);color:var(--fundo);border-color:var(--tinta)}
+.add{width:100%;border:1px solid var(--tinta);background:none;border-radius:4px;padding:13px;font-weight:600}
+@media(hover:hover){.add:hover{background:var(--tinta);color:var(--fundo)}}
+.av{color:var(--barro);font-size:15px;font-weight:600;min-height:23px;margin-top:6px}
+.vis{background:var(--areia);padding:56px 5vw;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.vis h2{margin:0}.vis b{display:block}
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(440px,100vw);max-width:none;height:100dvh;max-height:none;background:var(--fundo);color:var(--tinta)}
+dialog::backdrop{background:rgba(20,10,8,.55)}
+.sc{display:flex;flex-direction:column;height:100%;padding:22px;overflow:auto}
+.sc .h{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:600;margin-bottom:12px}
+.x{border:0;background:none;font-size:16px;padding:10px;text-decoration:underline;text-underline-offset:3px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--fio)}
+.it img{width:64px;height:80px;object-fit:cover}.it small{color:var(--cinza);font-size:15px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:600;border-top:1px solid var(--fio);padding:16px 0;margin-top:auto}
+.sc .bt{width:100%;text-align:center}
+.zap{background:#e6ddd3;border-radius:14px;padding:16px;margin:8px 0 18px}
+.zap p{font-size:14px;color:var(--cinza);margin-bottom:10px}
+.ba{background:#d9fdd3;border-radius:12px 12px 2px 12px;padding:12px 14px;white-space:pre-line;font-size:16px}
+@media(max-width:760px){.capa{grid-template-columns:1fr;min-height:0}.capa div{padding:44px 5vw 36px}.capa img{height:58vh}.g{grid-template-columns:1fr 1fr;gap:34px 14px}.p .l{display:block;font-size:17px}.p .l span{display:block}.vis{grid-template-columns:1fr}.t{gap:6px}.t button{min-width:40px;padding:0 6px}.demo span b{display:none}}
+</style></head><body>
+<div class="demo"><span>Demonstração da Agoryo. A loja, os preços e as fotos são de exemplo.</span><a href="../../">Quero um assim</a></div>
+<header><div class="nome" data-nome>Sua Loja</div><button class="sac" id="abre">Sacola (<span id="qt">0</span>)</button></header>
+<div class="capa"><div><h1>Chegou coleção nova na arara.</h1><p>Escolha a peça e o tamanho. A gente separa e combina a entrega com você no WhatsApp.</p><a class="bt" href="#pecas">Ver as peças</a></div><img src="../../img/loja/arara.jpg" alt="Arara com vestidos, camisas e bolsas" width="1100" height="1648"></div>
+<main id="pecas"><h2>As peças da semana</h2><div class="g" id="g"></div></main>
+<section class="vis"><h2>Prefere provar?</h2><p><b>Rua de Exemplo, 100</b>Centro, sua cidade</p><p><b>Segunda a sexta, 9h às 18h</b>Sábado, 9h às 13h</p></section>
+<dialog id="d" aria-label="Sua sacola"><div class="sc" id="sc"></div></dialog>
+<script src="../../loja-demo.js"></script>
+<script>
+const nome=(new URLSearchParams(location.search).get('loja')||'').trim().slice(0,28)||'Sua Loja';
+document.querySelectorAll('[data-nome]').forEach(e=>e.textContent=nome);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const sac=[],g=document.getElementById('g'),d=document.getElementById('d'),sc=document.getElementById('sc');
+PECAS.forEach(p=>{
+ const a=el('article','p'),im=el('img');im.src='../../img/loja/'+p.foto+'.jpg';im.alt=p.nome;im.width=720;im.height=900;im.loading='lazy';
+ const l=el('div','l');l.append(el('span','',p.nome),el('span','',reais(p.preco)));
+ const t=el('div','t'),av=el('div','av');av.setAttribute('role','status');let tam=p.tam.length===1?p.tam[0]:null;
+ p.tam.forEach(x=>{const b=el('button','',x);b.type='button';b.setAttribute('aria-pressed',x===tam);b.onclick=()=>{tam=x;av.textContent='';[...t.children].forEach(o=>o.setAttribute('aria-pressed',o===b))};t.append(b)});
+ const ad=el('button','add','Pôr na sacola');ad.type='button';
+ ad.onclick=()=>{if(!tam){av.textContent='Escolha o tamanho primeiro.';return}sac.push({p,tam});document.getElementById('qt').textContent=sac.length;av.textContent='Está na sacola, tamanho '+tam+'.'};
+ a.append(im,l,el('small','',p.det),t,ad,av);g.append(a)});
+function topo(tx){const h=el('div','h');h.append(el('span','',tx));const x=el('button','x','Fechar');x.onclick=()=>d.close();h.append(x);return h}
+function mostra(){sc.replaceChildren(topo('Sua sacola'));
+ if(!sac.length){sc.append(el('p','','Ainda está vazia. Escolha uma peça e o tamanho.'));return}
+ sac.forEach((s,i)=>{const r=el('div','it'),im=el('img');im.src='../../img/loja/'+s.p.foto+'.jpg';im.alt='';const m=el('div');m.append(el('div','',s.p.nome),el('small','','Tamanho '+s.tam+', '+reais(s.p.preco)));const x=el('button','x','Tirar');x.onclick=()=>{sac.splice(i,1);document.getElementById('qt').textContent=sac.length;mostra()};r.append(im,m,x);sc.append(r)});
+ const t=el('div','tot');t.append(el('span','','Total'),el('span','',reais(sac.reduce((a,s)=>a+s.p.preco,0))));
+ const b=el('button','bt','Pedir no WhatsApp');b.onclick=fim;sc.append(t,b)}
+function fim(){sc.replaceChildren(topo('Assim chega na loja'));const z=el('div','zap');z.append(el('p','','WhatsApp de '+nome),el('div','ba',mensagem(sac)));
+ const a=el('a','bt','Quero um assim na minha loja');a.href='https://ig.me/m/agoryo.site';sc.append(z,el('p','','No site de verdade, esse botão abre o WhatsApp da loja com a mensagem escrita. Aqui nada foi enviado.'),el('br'),a)}
+document.getElementById('abre').onclick=()=>{mostra();d.showModal()};
+d.onclick=e=>{if(e.target===d)d.close()};
+</script></body></html>
