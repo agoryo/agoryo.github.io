@@ -3,7 +3,7 @@
 function Praca(cv,op){
  const cx=cv.getContext('2d'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const L=600,A=500,off=document.createElement('canvas');off.width=L;off.height=A;const o=off.getContext('2d',{willReadFrequently:true});
- let W=0,H=0,dpr=1,cel=false,D=[],N=0,S=0,passo=4,t=0,vis=true,mx=-9999,my=-9999,rx=0,ry=0,quadro=0,nome='SUA LOJA',ini=0;
+ let W=0,H=0,dpr=1,cel=false,D=[],N=0,S=0,passo=4,t=0,vis=true,mx=-9999,my=-9999,rx=0,ry=0,quadro=0,antes=0,nome='SUA LOJA',ini=0;
  const pix=()=>o.getImageData(0,0,L,A).data;
  function fachada(){ /* frontão, letreiro vazio, 4 colunas e degraus */
   o.clearRect(0,0,L,A);o.fillStyle='#fff';o.strokeStyle='#fff';
@@ -33,14 +33,14 @@ function Praca(cv,op){
  const suave=v=>{v=v<0?0:v>1?1:v;return v*v*(3-2*v)};
  function desenha(ag){
   cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
-  const e=op.caixa(W,H,cel),c=op.celular&&op.celular(),q=ag-ini;
+  const e=op.caixa(W,H,cel),c=op.celular&&op.celular(),q=ag-ini,dt=Math.min(60,Math.max(.5,(ag-antes)/16.7));antes=ag; /* passo pelo relógio: em aparelho lento a forma fecha no mesmo tempo */
   rx+=((my<0?0:(my/H-.5)*-.16)-rx)*.06;ry+=((mx<0?Math.sin(ag/3600)*.1:(mx/W-.5)*.42)-ry)*.06;
   const sy=Math.sin(ry),cy=Math.cos(ry),sx=Math.sin(rx),es=e.w/600;
   for(let i=0;i<N;i++){const p=D[i],X=p.fx*cy+p.z*sy,Z=p.z*cy-p.fx*sy,Y=p.fy+Z*sx,f=700/(700+Z*.8);
    let ax=e.x+X*es*f,ay=e.y+Y*es*f,al=i<S?1:.5+.45*p.r,m=0;
    if(c&&t>0){m=suave((t-.08-p.r*.34)/.5);if(m>0){const b=borda(c,p.u,p.w),g=Math.sin(m*3.1416);ax+=(b[0]-ax)*m+g*(p.r-.5)*150;ay+=(b[1]-ay)*m-g*90*p.u;al=al*(1-m)+m*(.75-p.w*.7)*(i%3?0:1)}}
    if(!cel&&mx>0&&m<.5){const dx=p.x-mx,dy=p.y-my,q2=dx*dx+dy*dy;if(q2<6400){const v=(1-Math.sqrt(q2)/80)*34/(Math.sqrt(q2)+1);ax+=dx*v;ay+=dy*v}}
-   const k=calmo?1:p.k*(q<1500?.8:1.3);p.x+=(ax-p.x)*k;p.y+=(ay-p.y)*k;
+   const k=calmo?1:1-Math.pow(1-p.k*(q<1500?.8:1.3),dt);p.x+=(ax-p.x)*k;p.y+=(ay-p.y)*k;
    al*=p.a;if(al<.02)continue;const s=i<S?Math.max(1.5,passo*es*.86):cel?1.25:1.5;
    cx.globalAlpha=al;cx.fillStyle=i<S&&m<.5?'#fff':'#c6f432';cx.fillRect(p.x-s/2,p.y-s/2,s,s)}
   cx.globalAlpha=1}
