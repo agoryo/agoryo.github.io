@@ -1,10 +1,10 @@
 /* Peças da loja de demonstração, usadas na página inicial e em exemplos/loja-de-roupas */
 const PECAS=[
- {foto:'blusa-trico',nome:'Blusa de tricô',det:'Manga ampla, gola alta',preco:159.9,tam:['P','M','G']},
- {foto:'vestido',nome:'Vestido vermelho',det:'Manga três quartos',preco:219.9,tam:['P','M','G','GG']},
- {foto:'sandalia',nome:'Sandália laranja',det:'Salto bloco, tira no tornozelo',preco:189.9,tam:['35','36','37','38']},
- {foto:'camisa-linho',nome:'Camisa de linho',det:'Gola padre, linho cru',preco:179.9,tam:['P','M','G']},
- {foto:'bolsa',nome:'Bolsa caramelo',det:'Alça de mão, com zíper',preco:249.9,tam:['Único']},
+ {foto:'blusa',nome:'Blusa de tricô',det:'Manga ampla, barra canelada',preco:159.9,tam:['P','M','G']},
+ {foto:'vestido-floral',nome:'Vestido vermelho',det:'Estampa floral, manga curta',preco:219.9,tam:['P','M','G','GG']},
+ {foto:'sandalia-colorida',nome:'Sandália colorida',det:'Salto anabela, tira no tornozelo',preco:189.9,tam:['35','36','37','38']},
+ {foto:'camisa-caqui',nome:'Camisa cáqui',det:'Manga longa, dois bolsos',preco:179.9,tam:['P','M','G']},
+ {foto:'bolsa-caramelo',nome:'Bolsa caramelo',det:'Alça de mão, com zíper',preco:249.9,tam:['Único']},
  {foto:'calca-jeans',nome:'Calça jeans',det:'Do claro ao escuro',preco:169.9,tam:['38','40','42','44']}
 ];
 const reais=v=>'R$ '+v.toFixed(2).replace('.',',');
