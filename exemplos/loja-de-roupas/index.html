@@ -4,6 +4,7 @@
 <title>Loja de roupas, site de demonstração | Agoryo</title>
 <meta name="description" content="Demonstração da Agoryo: escolha a peça e o tamanho e veja o pedido pronto que a loja recebe no WhatsApp.">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Agoryo"><meta property="og:title" content="Loja de roupas, site de demonstração"><meta property="og:description" content="Escolha a peça e o tamanho e veja o pedido pronto que a loja recebe no WhatsApp."><meta property="og:image" content="https://agoryo.github.io/img/loja/arara_cartao.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbf8f3"><link rel="icon" href="../../img/logo.png">
 <style>
 @font-face{font-family:FG;src:url(../../fg.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -58,7 +59,7 @@ dialog::backdrop{background:rgba(20,10,8,.55)}
 <main id="pecas"><h2>As peças da semana</h2><div class="g" id="g"></div></main>
 <section class="vis"><h2>Prefere provar?</h2><p><b>Rua de Exemplo, 100</b>Centro, sua cidade</p><p><b>Segunda a sexta, 9h às 18h</b>Sábado, 9h às 13h</p></section>
 <dialog id="d" aria-label="Sua sacola"><div class="sc" id="sc"></div></dialog>
-<script src="../../loja-demo.js"></script>
+<script src="../../loja-demo.js?v=2"></script>
 <script>
 const nome=(new URLSearchParams(location.search).get('loja')||'').trim().slice(0,28)||'Sua Loja';
 document.querySelectorAll('[data-nome]').forEach(e=>e.textContent=nome);

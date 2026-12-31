@@ -2,10 +2,12 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vértice · Seminovos selecionados</title>
-<meta name="robots" content="noindex">
+<meta name="description" content="Demonstração da Agoryo: loja de seminovos com estoque e simulador de parcela.">
+<meta name="robots" content="noindex"><link rel="icon" href="../img/logo.png"><meta name="theme-color" content="#070708">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Agoryo"><meta property="og:title" content="Vértice, loja de seminovos de demonstração"><meta property="og:description" content="Estoque com preço e simulador de parcela. Site criado pela Agoryo para demonstração."><meta property="og:image" content="https://agoryo.github.io/img/vertice_cartao.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <style>
 :root{--bk:#070708;--wh:#f2efe9;--g:#8a8780;--acc:#d9c7a2}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -18,10 +20,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
 .nr{display:flex;gap:28px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .chap{position:fixed;left:4vw;bottom:26px;z-index:50;display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cfccc6;mix-blend-mode:difference}
 .chap .ln{width:120px;height:1px;background:rgba(255,255,255,.25);position:relative}.chap .ln b{position:absolute;left:0;top:0;height:1px;background:#fff;width:0}
-.demo{position:fixed;right:4vw;bottom:24px;z-index:50;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+.demo{position:fixed;right:4vw;bottom:24px;z-index:50;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cfccc6;mix-blend-mode:difference;padding:10px 0;margin-bottom:-10px}
 /* 1 intro */
 .intro{height:100vh;position:relative;overflow:hidden}
-.intro .img{position:absolute;inset:0;background:url(https://images.unsplash.com/photo-1686715018049-f73970aa97d3?w=2200&q=85&auto=format&fit=crop) center/cover;transform:scale(1.35);filter:brightness(.25) saturate(.8)}
+.intro .img{position:absolute;inset:0;background:center/cover;transform:scale(1.35);filter:brightness(.25) saturate(.8)}
 .intro .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 6vw}
 .intro h1{font-size:clamp(56px,10vw,170px);line-height:.92}
 .intro h1 .w{display:inline-block;opacity:0;transform:translateY(60px)}
@@ -39,13 +41,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
 .film:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,8,.85),rgba(7,7,8,.1) 60%),linear-gradient(0deg,rgba(7,7,8,.8),transparent 40%);pointer-events:none}
 /* 3 numbers */
 .nums{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:15vh 4vw}
-.nums .im{aspect-ratio:4/5;border-radius:4px;overflow:hidden}.nums .im div{width:100%;height:130%;background:url(https://images.unsplash.com/photo-1594502475942-1b20a139fb30?w=1600&q=85&auto=format&fit=crop) center/cover}
+.nums .im{aspect-ratio:4/5;border-radius:4px;overflow:hidden}.nums .im div{width:100%;height:130%;background:center/cover}
 .big{display:flex;align-items:baseline;gap:18px;border-top:1px solid rgba(255,255,255,.15);padding:34px 0}
 .big b{font-family:'Instrument Serif';font-weight:400;font-size:clamp(70px,9vw,150px);line-height:.9}
 .big span{color:var(--g);font-size:16px;max-width:200px;line-height:1.4}
 /* 4 horizontal */
 .hz{height:100vh;overflow:hidden;position:relative}
-.hz .tr{display:flex;gap:3vw;height:100%;align-items:center;padding-left:4vw;will-change:transform}
+.hz .tr{display:flex;gap:3vw;width:max-content;height:100%;align-items:center;padding:0 4vw;will-change:transform}
 .hz .ttl{flex:none;width:38vw}
 .hz .ttl h2{font-size:clamp(48px,6vw,104px);line-height:.95}
 .hz .ttl p{color:var(--g);margin-top:22px;font-size:17px;max-width:380px;line-height:1.6}
@@ -53,7 +55,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
 .card .ph{aspect-ratio:4/3;overflow:hidden;border-radius:4px}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.card:hover img{transform:scale(1.06)}
 .card .m{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
 .card h3{font-family:'Instrument Serif';font-weight:400;font-size:34px}
-.card .p{font-size:18px;font-weight:600}
+.card .p{white-space:nowrap;font-size:18px;font-weight:600}
 .card .d{color:var(--g);font-size:14px;margin-top:6px;letter-spacing:.04em}
 /* 5 sim */
 .sim{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:15vh 4vw;background:var(--wh);color:var(--bk)}
@@ -61,59 +63,66 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
 .sim p{color:#666;margin-top:22px;font-size:17px;max-width:420px;line-height:1.6}
 .box label{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#777;margin:34px 0 14px}
 .box label b{color:var(--bk);font-size:22px;letter-spacing:0;text-transform:none}
-.box input{width:100%;accent-color:var(--bk)}
+.box input{width:100%;height:32px;accent-color:var(--bk)}
 .res{margin-top:44px;border-top:1px solid #ccc;padding-top:28px;display:flex;justify-content:space-between;align-items:baseline}
-.res b{font-family:'Instrument Serif';font-weight:400;font-size:84px;line-height:.9}
+.res b{font-family:'Instrument Serif';font-weight:400;font-size:84px;line-height:.9;white-space:nowrap}
 .res small{display:block;color:#999;font-size:12px;margin-top:8px}
 /* 6 end */
 .end{height:100vh;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center}
-.end .img{position:absolute;inset:-10%;background:url(https://images.unsplash.com/photo-1601252300554-4ad551483bd2?w=2200&q=85&auto=format&fit=crop) center/cover;filter:brightness(.35)}
+.end .img{position:absolute;inset:-10%;background:center/cover;filter:brightness(.35)}
 .end .t{position:relative;padding:0 6vw}
 .end h2{font-size:clamp(56px,9vw,160px);line-height:.92}
 .btn{display:inline-flex;align-items:center;gap:12px;margin-top:40px;border:1px solid rgba(255,255,255,.5);padding:18px 32px;border-radius:999px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;transition:all .3s}
-.btn:hover{background:#fff;color:#000}
+.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}.btn:hover{background:#fff;color:#000}.btn.esc{border-color:var(--bk)}.btn.esc:hover{background:var(--bk);color:var(--wh)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+dialog{margin:auto;border:0;border-radius:4px;padding:32px;width:min(440px,92vw);background:var(--wh);color:var(--bk)}dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{font-size:40px;line-height:1}dialog .ba{background:#fff;border-radius:14px 14px 14px 3px;padding:16px 18px;margin:22px 0;line-height:1.5;white-space:pre-line}dialog p{color:#555;font-size:15px;line-height:1.5}dialog .btn{margin-top:22px;border-color:var(--bk)}dialog .btn:hover{background:var(--bk);color:var(--wh)}
 footer{padding:50px 4vw;display:flex;justify-content:space-between;color:var(--g);font-size:13px;letter-spacing:.06em;flex-wrap:wrap;gap:20px}
-@media(max-width:860px){.demo{top:39px;bottom:auto;transform:translateY(-50%)}.nr{display:none}.nums,.sim{grid-template-columns:1fr}.hz .ttl{width:80vw}.card{width:78vw}}
+@media(max-width:860px){.demo{top:39px;bottom:auto;transform:translateY(-50%)}.nr,.chap{display:none}.card{gap:12px}.card h3{font-size:28px;line-height:1.05}.card .m{gap:14px}.res{gap:16px}.res b{font-size:58px}.btn{padding:17px 24px;font-size:13px;letter-spacing:.08em;white-space:nowrap}.nums,.sim{grid-template-columns:1fr}.hz .ttl{width:80vw}.card{width:78vw}}
 </style></head><body>
 <nav><div class="lg">VÉRTICE</div><div class="nr"><a href="#estoque">Estoque</a><a href="#financiamento">Financiamento</a><a href="#contato">Contato</a></div></nav>
 <div class="chap"><span id="cn">01</span><div class="ln"><b id="cb"></b></div><span id="ct">A chegada</span></div>
 <a class="demo" href="../">Demonstração · Agoryo</a>
 
-<section class="intro" data-c="01|A chegada"><div class="img" id="iimg"></div><div class="t"><div><h1 class="serif" id="h1"><span class="w">Força</span> <span class="w">pra</span> <span class="w">qualquer</span> <span class="w"><i>rota.</i></span></h1><p id="ip">Seminovos selecionados · desde 2009</p></div></div><div class="scroll">Role</div></section>
+<section class="intro" data-c="01|A chegada"><div class="img" id="iimg" data-f="1686715018049-f73970aa97d3"></div><div class="t"><div><h1 class="serif" id="h1"><span class="w">Força</span> <span class="w">pra</span> <span class="w">qualquer</span> <span class="w"><i>rota.</i></span></h1><p id="ip">Seminovos selecionados · desde 2009</p></div></div><div class="scroll">Role</div></section>
 
 <section class="film" id="film" data-c="02|A máquina">
- <div class="fr" style="background-image:url(https://images.unsplash.com/photo-1601252300554-4ad551483bd2?w=2200&q=85&auto=format&fit=crop)"></div>
- <div class="fr" style="background-image:url(https://images.unsplash.com/photo-1590053936004-faca6038bfec?w=2200&q=85&auto=format&fit=crop)"></div>
- <div class="fr" style="background-image:url(https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=2200&q=85&auto=format&fit=crop)"></div>
+ <div class="fr" data-f="1601252300554-4ad551483bd2"></div>
+ <div class="fr" data-f="1590053936004-faca6038bfec"></div>
+ <div class="fr" data-f="1506015391300-4802dc74de2e"></div>
  <div class="cap"><div class="c"><div class="k">Capítulo 02</div><h2 class="serif">Cada carro passa por <i>120 checagens</i> antes de entrar no pátio.</h2></div>
  <div class="c"><div class="k">Laudo cautelar</div><h2 class="serif">Procedência que você <i>pode ver.</i></h2></div>
  <div class="c"><div class="k">Garantia</div><h2 class="serif">Motor e câmbio <i>garantidos</i> por 12 meses.</h2></div></div>
 </section>
 
-<section class="nums" data-c="03|Os números"><div class="im"><div id="pim"></div></div>
+<section class="nums" data-c="03|Os números"><div class="im"><div id="pim" data-f="1594502475942-1b20a139fb30"></div></div>
  <div><div class="big"><b class="cnt" data-to="4.9" data-d="1">0</b><span>nota média no Google, com mais de 300 avaliações</span></div>
  <div class="big"><b class="cnt" data-to="120" data-d="0">0</b><span>carros revisados e prontos no pátio</span></div>
  <div class="big"><b class="cnt" data-to="48" data-d="0">0</b><span>horas pra aprovar seu financiamento</span></div></div></section>
 
 <section class="hz" id="estoque" data-c="04|O estoque"><div class="tr" id="tr">
  <div class="ttl"><h2 class="serif">Um estoque,<br><i>várias rotas.</i></h2><p>Picapes, SUVs e sedãs com preço na vitrine e histórico na mão. Arraste a página e escolha o seu.</p></div>
- <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1601252300554-4ad551483bd2?w=1200&q=80&auto=format&fit=crop" alt=""></div><div class="m"><h3>Picape Cabine Dupla</h3><span class="p">R$ 239.900</span></div><div class="d">2022 · 38 mil km · Diesel 4x4</div></div>
- <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1200&q=80&auto=format&fit=crop" alt=""></div><div class="m"><h3>SUV 7 Lugares</h3><span class="p">R$ 189.900</span></div><div class="d">2021 · 52 mil km · Flex</div></div>
- <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1618353482480-61ca5a9a7879?w=1200&q=80&auto=format&fit=crop" alt=""></div><div class="m"><h3>SUV Coupé Premium</h3><span class="p">R$ 349.900</span></div><div class="d">2021 · 29 mil km · Turbo</div></div>
- <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1615063029891-497bebd4f03c?w=1200&q=80&auto=format&fit=crop" alt=""></div><div class="m"><h3>Sedã Executivo</h3><span class="p">R$ 159.900</span></div><div class="d">2021 · 45 mil km · Turbo</div></div>
- <div class="card" style="margin-right:4vw"><div class="ph"><img src="https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=1200&q=80&auto=format&fit=crop" alt=""></div><div class="m"><h3>Off-road 4x4</h3><span class="p">R$ 219.900</span></div><div class="d">2020 · 61 mil km · Gasolina</div></div>
+ <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1601252300554-4ad551483bd2?w=1000&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1601252300554-4ad551483bd2?w=700&q=70&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1601252300554-4ad551483bd2?w=1000&q=70&auto=format&fit=crop 1000w" sizes="(max-width:860px) 78vw, 34vw" alt="Picape cabine dupla preta"></div><div class="m"><h3>Picape Cabine Dupla</h3><span class="p">R$ 239.900</span></div><div class="d">2022 · 38 mil km · Diesel 4x4</div></div>
+ <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1000&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=700&q=70&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1000&q=70&auto=format&fit=crop 1000w" sizes="(max-width:860px) 78vw, 34vw" alt="SUV de sete lugares"></div><div class="m"><h3>SUV 7 Lugares</h3><span class="p">R$ 189.900</span></div><div class="d">2021 · 52 mil km · Flex</div></div>
+ <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1618353482480-61ca5a9a7879?w=1000&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1618353482480-61ca5a9a7879?w=700&q=70&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1618353482480-61ca5a9a7879?w=1000&q=70&auto=format&fit=crop 1000w" sizes="(max-width:860px) 78vw, 34vw" alt="SUV coupé"></div><div class="m"><h3>SUV Coupé Premium</h3><span class="p">R$ 349.900</span></div><div class="d">2021 · 29 mil km · Turbo</div></div>
+ <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1615063029891-497bebd4f03c?w=1000&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1615063029891-497bebd4f03c?w=700&q=70&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1615063029891-497bebd4f03c?w=1000&q=70&auto=format&fit=crop 1000w" sizes="(max-width:860px) 78vw, 34vw" alt="Sedã executivo"></div><div class="m"><h3>Sedã Executivo</h3><span class="p">R$ 159.900</span></div><div class="d">2021 · 45 mil km · Turbo</div></div>
+ <div class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=1000&q=70&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=700&q=70&auto=format&fit=crop 700w, https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=1000&q=70&auto=format&fit=crop 1000w" sizes="(max-width:860px) 78vw, 34vw" alt="Carro 4x4"></div><div class="m"><h3>Off-road 4x4</h3><span class="p">R$ 219.900</span></div><div class="d">2020 · 61 mil km · Gasolina</div></div>
 </div></section>
 
 <section class="sim" id="financiamento" data-c="05|O financiamento"><div><h2 class="serif">Simule em<br><i>dez segundos.</i></h2><p>Escolha o valor, a entrada e o prazo. A simulação vai direto pro nosso time e a resposta chega no seu WhatsApp.</p></div>
- <div class="box"><label>Valor do carro <b id="vv"></b></label><input type="range" id="val" min="40000" max="350000" step="5000" value="180000">
- <label>Entrada <b id="ev"></b></label><input type="range" id="ent" min="0" max="70" step="5" value="30">
- <label>Prazo <b id="pv"></b></label><input type="range" id="pz" min="12" max="60" step="12" value="48">
- <div class="res"><div>Parcela estimada<small>Simulação ilustrativa, sujeita a análise de crédito.</small></div><b id="pc"></b></div></div></section>
+ <div class="box"><label for="val">Valor do carro <b id="vv"></b></label><input type="range" id="val" min="40000" max="350000" step="5000" value="180000">
+ <label for="ent">Entrada <b id="ev"></b></label><input type="range" id="ent" min="0" max="70" step="5" value="30">
+ <label for="pz">Prazo <b id="pv"></b></label><input type="range" id="pz" min="12" max="60" step="12" value="48">
+ <div class="res"><div>Parcela estimada<small>Simulação ilustrativa, sujeita a análise de crédito.</small></div><b id="pc"></b></div><button class="btn esc" type="button" data-zap="sim">Mandar no WhatsApp</button></div></section>
 
-<section class="end" id="contato" data-c="06|O próximo passo"><div class="img" id="eimg"></div><div class="t"><h2 class="serif">Seu próximo carro<br><i>já está aqui.</i></h2><a class="btn" href="#">Falar com um consultor →</a></div></section>
-<footer><span>VÉRTICE · Seminovos selecionados</span><span>Av. Exemplo, 1000 · Sua Cidade</span><span>Seg a sex 8h–18h · Sáb 8h–13h</span></footer>
+<section class="end" id="contato" data-c="06|O próximo passo"><div class="img" id="eimg" data-f="1601252300554-4ad551483bd2"></div><div class="t"><h2 class="serif">Seu próximo carro<br><i>já está aqui.</i></h2><button class="btn" type="button" data-zap="oi">Falar com um consultor →</button></div></section>
+<footer><span>VÉRTICE · Seminovos selecionados</span><span>Av. Exemplo, 1000 · Sua Cidade</span><span>Seg a sex 8h às 18h · Sáb 8h às 13h</span></footer>
 
+<dialog id="zap" aria-labelledby="zt"><h2 class="serif" id="zt">O que chega <i>na loja</i></h2><div class="ba" id="zm"></div><p>Demonstração, nada foi enviado. No site de verdade, esse botão abre o WhatsApp da loja com a mensagem escrita.</p><button class="btn" type="button" id="zf">Fechar</button></dialog>
 <script>
+// fotos no tamanho da tela; as de baixo só carregam perto de aparecer
+const larg=innerWidth<=860?1300:2200,obs=new IntersectionObserver(l=>l.forEach(x=>{if(!x.isIntersecting)return;obs.unobserve(x.target);x.target.querySelectorAll('[data-f]').forEach(e=>e.style.backgroundImage=`url(https://images.unsplash.com/photo-${e.dataset.f}?w=${larg}&q=70&auto=format&fit=crop)`)}),{rootMargin:'150% 0px'});
+document.querySelectorAll('.intro,.film,.nums,.end').forEach(e=>obs.observe(e));
 gsap.registerPlugin(ScrollTrigger);
 // intro
 const tl=gsap.timeline();tl.to('#h1 .w',{opacity:1,y:0,stagger:.12,duration:1.1,ease:'power3.out'}).to('#ip',{opacity:1,duration:1},'-=.4');
@@ -139,4 +148,8 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:s=>cb.style.width=(s.progress*1
 const fmt=n=>'R$ '+Math.round(n).toLocaleString('pt-BR');
 function sim(){const v=+val.value,e=+ent.value,n=+pz.value,i=.0179;const p=v*(1-e/100)*i/(1-Math.pow(1+i,-n));vv.textContent=fmt(v);ev.textContent=e+'%';pv.textContent=n+' meses';pc.textContent=fmt(p)}
 [val,ent,pz].forEach(x=>x.oninput=sim);sim();
+// pedido de demonstração
+let mexeu=false;[val,ent,pz].forEach(x=>x.addEventListener('input',()=>mexeu=true));
+document.querySelectorAll('[data-zap]').forEach(b=>b.onclick=()=>{zm.textContent=b.dataset.zap==='sim'||mexeu?`Oi! Fiz a simulação no site:\n\nCarro de ${vv.textContent}\nEntrada de ${ev.textContent}\n${pv.textContent}, parcela estimada de ${pc.textContent}\n\nQuais carros vocês têm nessa faixa?`:'Oi! Vi o estoque no site e quero falar com um consultor.';zap.showModal()});
+zf.onclick=()=>zap.close();zap.onclick=e=>{if(e.target===zap)zap.close()};
 </script></body></html>
